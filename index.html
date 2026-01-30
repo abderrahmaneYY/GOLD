@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دليل الذهب الشامل | Gold Market Analysis</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Tajawal for a modern Arabic look -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            50: '#FFFAEB',
+                            100: '#FCEFC7',
+                            200: '#F8DE8A',
+                            300: '#F5CD4D',
+                            400: '#F2BD1D',
+                            500: '#D9A406',
+                            600: '#B08304',
+                            700: '#876203',
+                            800: '#634702',
+                            900: '#422F01',
+                        },
+                        sand: '#FDFBF7'
+                    },
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #FDFBF7; /* Sand/Warm Neutral Background */
+            color: #1F2937;
+        }
+
+        /* Chart Container Styling - MANDATORY ADHERENCE */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px; /* Constraints width on large screens */
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .section-card {
+            transition: all 0.3s ease;
+        }
+        .section-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-item.active {
+            color: #B08304;
+            border-bottom: 2px solid #B08304;
+            font-weight: 700;
+        }
+    </style>
+
+    <!-- Chosen Palette: Warm Neutrals (Sand/Beige) with Gold Accents (#D9A406) and Deep Brown text. 
+         This creates a premium, trustworthy, and organic feel suitable for precious metals. -->
+    
+    <!-- Application Structure Plan: 
+         1. Header & Nav: Global navigation to jump between logical sections.
+         2. Hero Section (Overview): Quick stats and hook to engage the user immediately.
+         3. Trends Section (Time Series): Interactive line chart for price history (Goal: Change).
+         4. Global Market (Supply/Demand): Bar & Doughnut charts to explain geopolitical context (Goal: Compare/Proportion).
+         5. Purity Guide (Education): Interactive cards explaining Karats (24k, 21k, etc.) (Goal: Inform).
+         6. Investment Calculator (Tool): Simple JS calculator for estimation (Goal: Engage/Utility).
+         Rationale: This structure moves from high-level interest -> market data -> deep dive context -> practical application -> personal utility. 
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. Price Trends: Chart.js Line Chart. Interaction: Time range buttons (1Y, 5Y, 10Y). Shows volatility and long-term value.
+         2. Production Leaders: Chart.js Bar Chart. Compare top countries (China, Russia, Australia).
+         3. Demand Sectors: Chart.js Doughnut. Show jewelry vs investment vs industry usage.
+         4. Karat Explorer: HTML Grid with JS selection. No chart needed, better as structured text cards.
+         5. Calculator: Pure JS logic with HTML inputs.
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. Canvas used for charts.
+    -->
+</head>
+<body class="bg-sand text-gray-800 antialiased selection:bg-gold-200 selection:text-gold-900">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gold-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <span class="text-2xl ml-2">🪙</span>
+                    <h1 class="text-xl font-bold text-gold-700 tracking-wide">دليل الذهب الشامل</h1>
+                </div>
+                <div class="hidden md:flex space-x-8 space-x-reverse">
+                    <button onclick="scrollToSection('overview')" class="nav-item active px-3 py-2 text-sm font-medium transition-colors hover:text-gold-600">نظرة عامة</button>
+                    <button onclick="scrollToSection('trends')" class="nav-item px-3 py-2 text-sm font-medium transition-colors hover:text-gold-600">الأسعار والاتجاهات</button>
+                    <button onclick="scrollToSection('supply-demand')" class="nav-item px-3 py-2 text-sm font-medium transition-colors hover:text-gold-600">العرض والطلب</button>
+                    <button onclick="scrollToSection('types')" class="nav-item px-3 py-2 text-sm font-medium transition-colors hover:text-gold-600">أنواع الذهب</button>
+                    <button onclick="scrollToSection('calculator')" class="nav-item px-3 py-2 text-sm font-medium transition-colors hover:text-gold-600">حاسبة الاستثمار</button>
+                </div>
+                <!-- Mobile Menu Button (simplified functionality for demo) -->
+                <button class="md:hidden text-gray-500 hover:text-gold-600">
+                    <span class="text-2xl">☰</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-16">
+
+        <!-- 1. Overview Section -->
+        <section id="overview" class="animate-fade-in">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-4">الملاذ الآمن عبر التاريخ</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto leading-relaxed">
+                    الذهب ليس مجرد معدن لامع؛ إنه عملة عالمية، مخزن للقيمة، وعنصر حيوي في التكنولوجيا الحديثة. 
+                    اكتشف في هذا التقرير التفاعلي ديناميكيات السوق، الدول المؤثرة، وكيفية اتخاذ قرارات استثمارية ذكية.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Stat Card 1 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gold-100 section-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">⚛️</span>
+                        <span class="text-xs font-bold bg-gold-100 text-gold-800 px-2 py-1 rounded-full">الخصائص</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-500">العدد الذري</h3>
+                    <p class="text-2xl font-bold text-gray-900">79 (Au)</p>
+                    <p class="text-xs text-gray-500 mt-2">من أثقل المعادن وأكثرها كثافة.</p>
+                </div>
+
+                <!-- Stat Card 2 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gold-100 section-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">🌡️</span>
+                        <span class="text-xs font-bold bg-gold-100 text-gold-800 px-2 py-1 rounded-full">الفيزياء</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-500">درجة الانصهار</h3>
+                    <p class="text-2xl font-bold text-gray-900">1064°C</p>
+                    <p class="text-xs text-gray-500 mt-2">مقاوم للتآكل والأكسدة تماماً.</p>
+                </div>
+
+                <!-- Stat Card 3 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gold-100 section-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">⛏️</span>
+                        <span class="text-xs font-bold bg-gold-100 text-gold-800 px-2 py-1 rounded-full">الإنتاج</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-500">الإنتاج السنوي العالمي</h3>
+                    <p class="text-2xl font-bold text-gray-900">~3,000 طن</p>
+                    <p class="text-xs text-gray-500 mt-2">الصين هي المنتج الأكبر عالمياً.</p>
+                </div>
+
+                <!-- Stat Card 4 -->
+                <div class="bg-white rounded-xl p-6 shadow-sm border border-gold-100 section-card">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-3xl">💰</span>
+                        <span class="text-xs font-bold bg-green-100 text-green-800 px-2 py-1 rounded-full">السوق</span>
+                    </div>
+                    <h3 class="text-sm font-medium text-gray-500">سعر الأونصة التقريبي</h3>
+                    <p class="text-2xl font-bold text-gray-900">$2,000+</p>
+                    <p class="text-xs text-gray-500 mt-2">يتقلب بناءً على الأوضاع الاقتصادية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Trends Section -->
+        <section id="trends" class="bg-white rounded-2xl p-6 md:p-8 shadow-sm border border-gray-100">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 flex items-center gap-2">
+                        <span class="text-gold-500">📈</span>
+                        تحليل الأسعار التاريخي
+                    </h2>
+                    <p class="text-sm text-gray-500 mt-1">تتبع حركة سعر أونصة الذهب وكيف تؤثر الأزمات العالمية والتضخم على قيمته.</p>
+                </div>
+                <div class="flex bg-gray-100 rounded-lg p-1">
+                    <button onclick="updatePriceChart('1Y')" class="period-btn active px-4 py-1.5 text-sm font-medium rounded-md transition-all bg-white text-gold-700 shadow-sm">سنة</button>
+                    <button onclick="updatePriceChart('5Y')" class="period-btn px-4 py-1.5 text-sm font-medium rounded-md transition-all text-gray-600 hover:text-gold-700">5 سنوات</button>
+                    <button onclick="updatePriceChart('10Y')" class="period-btn px-4 py-1.5 text-sm font-medium rounded-md transition-all text-gray-600 hover:text-gold-700">10 سنوات</button>
+                </div>
+            </div>
+
+            <!-- Chart Container -->
+            <div class="w-full bg-slate-50 rounded-xl p-4 border border-slate-100">
+                <div class="chart-container">
+                    <canvas id="priceChart"></canvas>
+                </div>
+            </div>
+
+            <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="p-4 bg-gold-50 rounded-lg border-r-4 border-gold-400">
+                    <h4 class="font-bold text-gold-800 text-sm mb-1">علاقة عكسية مع الدولار</h4>
+                    <p class="text-xs text-gray-700">عندما يضعف الدولار الأمريكي، يميل سعر الذهب للارتفاع حيث يصبح أرخص للمستثمرين بعملات أخرى.</p>
+                </div>
+                <div class="p-4 bg-gold-50 rounded-lg border-r-4 border-gold-400">
+                    <h4 class="font-bold text-gold-800 text-sm mb-1">التحوط ضد التضخم</h4>
+                    <p class="text-xs text-gray-700">يعتبر الذهب مخزناً للقيمة يحمي الثروة من تآكل القوة الشرائية للعملات الورقية.</p>
+                </div>
+                <div class="p-4 bg-gold-50 rounded-lg border-r-4 border-gold-400">
+                    <h4 class="font-bold text-gold-800 text-sm mb-1">التوترات الجيوسياسية</h4>
+                    <p class="text-xs text-gray-700">في أوقات الحروب وعدم اليقين، يلجأ المستثمرون للذهب كـ "ملاذ آمن" مما يرفع سعره.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Supply & Demand Section -->
+        <section id="supply-demand">
+            <div class="mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2">خريطة الذهب العالمية: من المنجم إلى المستهلك</h2>
+                <p class="text-gray-600">فهم التوازن بين الدول المنتجة والقطاعات المستهلكة يساعد في توقع حركة السوق.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Column 1: Production (Bar Chart) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
+                    <h3 class="font-bold text-lg mb-4 text-center">أكبر الدول المنتجة للذهب (بالطن)</h3>
+                    <p class="text-sm text-gray-500 mb-4 text-center px-4">الصين وروسيا وأستراليا تتصدر المشهد العالمي في استخراج الذهب.</p>
+                    <div class="flex-grow flex items-center justify-center w-full">
+                        <div class="chart-container">
+                            <canvas id="productionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Column 2: Consumption (Doughnut Chart) -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
+                    <h3 class="font-bold text-lg mb-4 text-center">قطاعات استهلاك الذهب العالمية</h3>
+                    <p class="text-sm text-gray-500 mb-4 text-center px-4">لا يذهب كل الذهب للمجوهرات؛ البنوك المركزية والاستثمار والتكنولوجيا تستهلك حصصاً ضخمة.</p>
+                    <div class="flex-grow flex items-center justify-center w-full">
+                        <div class="chart-container">
+                            <canvas id="consumptionChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Types of Gold (Karat Guide) -->
+        <section id="types" class="bg-gradient-to-br from-gray-900 to-gray-800 text-white rounded-2xl p-8 overflow-hidden relative">
+            <!-- Decorative circle -->
+            <div class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 bg-gold-500 rounded-full opacity-10 blur-3xl"></div>
+            
+            <div class="relative z-10">
+                <div class="text-center mb-10">
+                    <h2 class="text-3xl font-bold text-gold-300 mb-4">دليل العيارات والنقاء</h2>
+                    <p class="text-gray-300 max-w-2xl mx-auto">
+                        يتم قياس نقاء الذهب بالقيراط (K). كلما زاد الرقم، زادت نسبة الذهب النقي، ولكن زادت ليونة المعدن أيضاً.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- 24K -->
+                    <div onclick="selectKarat('24k')" class="karat-card cursor-pointer bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl p-6 transition-all group active-karat" data-karat="24k">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-gold-400">عيار 24</h3>
+                            <span class="text-xs bg-gold-500/20 text-gold-300 px-2 py-1 rounded">نقي %99.9</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-300">
+                            <p>🌟 الذهب الخام الخالص</p>
+                            <p>🌟 أصفر فاقع جداً</p>
+                            <p>🌟 لين جداً (سهل الخدش)</p>
+                        </div>
+                    </div>
+
+                    <!-- 21K -->
+                    <div onclick="selectKarat('21k')" class="karat-card cursor-pointer bg-white/5 hover:bg-white/20 border border-white/10 rounded-xl p-6 transition-all group" data-karat="21k">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">عيار 21</h3>
+                            <span class="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">نقاء %87.5</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-300">
+                            <p>💎 الأشهر في العالم العربي</p>
+                            <p>💎 توازن بين اللون والقوة</p>
+                            <p>💎 ممتاز للمجوهرات اليومية</p>
+                        </div>
+                    </div>
+
+                    <!-- 18K -->
+                    <div onclick="selectKarat('18k')" class="karat-card cursor-pointer bg-white/5 hover:bg-white/20 border border-white/10 rounded-xl p-6 transition-all group" data-karat="18k">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">عيار 18</h3>
+                            <span class="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">نقاء %75.0</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-300">
+                            <p>💍 الأشهر عالمياً للماس</p>
+                            <p>💍 صلب جداً ومتين</p>
+                            <p>💍 لون أصفر أقل حدة</p>
+                        </div>
+                    </div>
+
+                    <!-- 14K -->
+                    <div onclick="selectKarat('14k')" class="karat-card cursor-pointer bg-white/5 hover:bg-white/20 border border-white/10 rounded-xl p-6 transition-all group" data-karat="14k">
+                        <div class="flex justify-between items-start mb-4">
+                            <h3 class="text-2xl font-bold text-white">عيار 14</h3>
+                            <span class="text-xs bg-gray-700 text-gray-300 px-2 py-1 rounded">نقاء %58.3</span>
+                        </div>
+                        <div class="space-y-2 text-sm text-gray-300">
+                            <p>🔨 الأكثر صلابة ورخصاً</p>
+                            <p>🔨 شائع في أمريكا وأوروبا</p>
+                            <p>🔨 مناسب للاستخدام الشاق</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Detail Panel (Updated via JS) -->
+                <div id="karat-details" class="mt-8 bg-white/5 rounded-xl p-6 border border-white/10 text-center transition-all animate-fade-in">
+                    <h4 class="text-xl font-bold text-gold-300 mb-2">الاستخدام الأمثل: السبائك والادخار</h4>
+                    <p class="text-gray-300">عيار 24 هو الخيار الأفضل لمن يريد الاستثمار في الذهب الخالص (سبائك وعملات) لأنه يحتفظ بقيمته الكاملة دون تكاليف مصنعية عالية.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Investment Calculator -->
+        <section id="calculator" class="bg-white rounded-2xl p-6 md:p-8 shadow-lg border-t-4 border-gold-500">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">🧮 حاسبة قيمة الذهب التقديرية</h2>
+                    <p class="text-gray-600 mb-6">
+                        استخدم هذه الأداة لتقدير قيمة مقتنياتك الذهبية بناءً على سعر السوق الحالي (سعر افتراضي للتوضيح). 
+                        <br><span class="text-xs text-red-500 font-bold">* الأسعار لا تشمل المصنعية أو الضرائب.</span>
+                    </p>
+
+                    <form id="goldCalcForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">الوزن (جرام)</label>
+                            <input type="number" id="weightInput" value="10" class="w-full rounded-lg border-gray-300 border p-3 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none transition-all" placeholder="أدخل الوزن">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">العيار</label>
+                            <select id="karatInput" class="w-full rounded-lg border-gray-300 border p-3 focus:ring-2 focus:ring-gold-500 focus:border-gold-500 outline-none bg-white">
+                                <option value="24">عيار 24 (الأغلى)</option>
+                                <option value="22">عيار 22</option>
+                                <option value="21" selected>عيار 21 (الأكثر شيوعاً)</option>
+                                <option value="18">عيار 18</option>
+                                <option value="14">عيار 14</option>
+                            </select>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg">
+                            <label class="block text-sm font-medium text-gray-500 mb-1">سعر الجرام الافتراضي (عيار 24)</label>
+                            <div class="flex items-center gap-2">
+                                <span class="text-green-600 font-bold">$</span>
+                                <input type="number" id="basePriceInput" value="65" class="bg-transparent font-mono font-bold text-gray-700 w-20 outline-none border-b border-gray-300 focus:border-gold-500">
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="flex flex-col justify-center items-center bg-gold-50 rounded-2xl p-8 border border-gold-100 relative overflow-hidden">
+                    <div class="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-gold-300 via-gold-500 to-gold-300"></div>
+                    <span class="text-gray-500 font-medium mb-2">القيمة التقديرية الإجمالية</span>
+                    <div class="text-5xl font-extrabold text-gold-700 mb-2 font-mono tracking-tighter" id="totalValue">$568.75</div>
+                    <span class="text-sm text-gold-600 bg-gold-100 px-3 py-1 rounded-full mt-2">
+                        <span id="purityDisplay">87.5%</span> ذهب صافي
+                    </span>
+                    <p class="text-center text-xs text-gray-400 mt-6 max-w-xs">
+                        هذه القيمة تقريبية تعتمد على سعر الذهب الخام فقط. عند البيع، قد يخصم التاجر هامش ربح، وعند الشراء تضاف المصنعية.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-white py-12 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="font-bold text-xl text-gold-500 mb-4">دليل الذهب الشامل</p>
+            <p class="text-gray-400 text-sm mb-6">تم إعداد هذا التقرير التفاعلي للأغراض التعليمية والمعلوماتية فقط. لا يشكل نصيحة مالية.</p>
+            <div class="flex justify-center gap-4 text-2xl">
+                <span>🪙</span>
+                <span>📊</span>
+                <span>🌏</span>
+            </div>
+            <p class="text-gray-600 text-xs mt-8">&copy; 2023 Gold Analytics Interactive. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        // --- State & Data ---
+        const state = {
+            currentPeriod: '1Y',
+            selectedKarat: '24k',
+            basePricePerGram24k: 65, // Default base price in USD
+        };
+
+        // --- Charts Configuration ---
+        Chart.defaults.font.family = "'Tajawal', sans-serif";
+        Chart.defaults.color = '#4B5563';
+
+        // 1. Price Trend Chart Data
+        const priceData = {
+            '1Y': {
+                labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
+                data: [1850, 1820, 1900, 1980, 1950, 1920, 1940, 1910, 1880, 1990, 2010, 2050]
+            },
+            '5Y': {
+                labels: ['2019', '2020', '2021', '2022', '2023'],
+                data: [1300, 1700, 1800, 1850, 2050]
+            },
+            '10Y': {
+                labels: ['2014', '2016', '2018', '2020', '2022', '2024'],
+                data: [1200, 1100, 1250, 1700, 1800, 2050]
+            }
+        };
+
+        // 2. Production Data
+        const productionData = {
+            labels: ['الصين', 'روسيا', 'أستراليا', 'كندا', 'الولايات المتحدة', 'غانا'],
+            data: [330, 320, 315, 220, 170, 130] // Metric Tonnes (Approx)
+        };
+
+        // 3. Consumption Data
+        const consumptionData = {
+            labels: ['المجوهرات', 'الاستثمار (سبائك/عملات)', 'البنوك المركزية', 'التكنولوجيا', 'أخرى'],
+            data: [46, 22, 17, 11, 4] // Percentage
+        };
+
+        // --- Chart Initialization ---
+        let priceChartInstance = null;
+
+        function initCharts() {
+            // Price Line Chart
+            const ctxPrice = document.getElementById('priceChart').getContext('2d');
+            // Gradient fill
+            const gradientPrice = ctxPrice.createLinearGradient(0, 0, 0, 400);
+            gradientPrice.addColorStop(0, 'rgba(217, 164, 6, 0.5)'); // Gold 500
+            gradientPrice.addColorStop(1, 'rgba(217, 164, 6, 0.0)');
+
+            priceChartInstance = new Chart(ctxPrice, {
+                type: 'line',
+                data: {
+                    labels: priceData['1Y'].labels,
+                    datasets: [{
+                        label: 'سعر الأونصة (USD)',
+                        data: priceData['1Y'].data,
+                        borderColor: '#D9A406',
+                        backgroundColor: gradientPrice,
+                        borderWidth: 3,
+                        pointBackgroundColor: '#fff',
+                        pointBorderColor: '#D9A406',
+                        pointRadius: 4,
+                        pointHoverRadius: 6,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1F2937',
+                            titleFont: { size: 14, family: 'Tajawal' },
+                            bodyFont: { size: 14, family: 'Tajawal' },
+                            padding: 10,
+                            displayColors: false,
+                            callbacks: {
+                                label: function(context) {
+                                    return '$' + context.parsed.y;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            grid: { color: '#F3F4F6' },
+                            beginAtZero: false
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Production Bar Chart
+            const ctxProd = document.getElementById('productionChart').getContext('2d');
+            new Chart(ctxProd, {
+                type: 'bar',
+                data: {
+                    labels: productionData.labels,
+                    datasets: [{
+                        label: 'الإنتاج (طن)',
+                        data: productionData.data,
+                        backgroundColor: '#F2BD1D',
+                        borderRadius: 6,
+                        hoverBackgroundColor: '#D9A406'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    indexAxis: 'y', // Horizontal Bar
+                    plugins: {
+                        legend: { display: false }
+                    },
+                    scales: {
+                        x: { grid: { color: '#F3F4F6' } },
+                        y: { grid: { display: false } }
+                    }
+                }
+            });
+
+            // Consumption Doughnut Chart
+            const ctxCons = document.getElementById('consumptionChart').getContext('2d');
+            new Chart(ctxCons, {
+                type: 'doughnut',
+                data: {
+                    labels: consumptionData.labels,
+                    datasets: [{
+                        data: consumptionData.data,
+                        backgroundColor: [
+                            '#D9A406', // Jewelry (Gold 500)
+                            '#4B5563', // Investment (Gray 600)
+                            '#9CA3AF', // Central Banks (Gray 400)
+                            '#FCD34D', // Tech (Gold 300)
+                            '#E5E7EB'  // Other
+                        ],
+                        borderWidth: 0,
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    cutout: '70%',
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 20,
+                                usePointStyle: true,
+                                font: { size: 11, family: 'Tajawal' }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // --- Interactivity Functions ---
+
+        // Update Price Chart Period
+        function updatePriceChart(period) {
+            // Update UI
+            document.querySelectorAll('.period-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-white', 'text-gold-700', 'shadow-sm');
+                btn.classList.add('text-gray-600', 'hover:text-gold-700');
+            });
+            event.target.classList.remove('text-gray-600', 'hover:text-gold-700');
+            event.target.classList.add('active', 'bg-white', 'text-gold-700', 'shadow-sm');
+
+            // Update Chart
+            state.currentPeriod = period;
+            priceChartInstance.data.labels = priceData[period].labels;
+            priceChartInstance.data.datasets[0].data = priceData[period].data;
+            priceChartInstance.update();
+        }
+
+        // Karat Selection Logic
+        const karatInfo = {
+            '24k': { title: "الاستخدام الأمثل: السبائك والادخار", text: "عيار 24 هو الخيار الأفضل لمن يريد الاستثمار في الذهب الخالص (سبائك وعملات) لأنه يحتفظ بقيمته الكاملة دون تكاليف مصنعية عالية." },
+            '21k': { title: "الاستخدام الأمثل: الزينة والادخار", text: "عيار 21 هو المفضل في العالم العربي. يجمع بين القيمة العالية (87.5% ذهب) والمتانة الكافية لصياغة مجوهرات معقدة وجميلة." },
+            '18k': { title: "الاستخدام الأمثل: المجوهرات المرصعة", text: "بسبب صلابته العالية، يستخدم عيار 18 لتثبيت الأحجار الكريمة والماس بشكل آمن. لونه أصفر هادئ ومناسب للتصاميم العصرية." },
+            '14k': { title: "الاستخدام الأمثل: الاستخدام اليومي الشاق", text: "رخيص الثمن ومتين جداً. مناسب للخواتم التي يتم ارتداؤها يومياً وتتعرض للاحتكاك، لكن قيمته الاستثمارية أقل." }
+        };
+
+        function selectKarat(karat) {
+            // Update UI Styling
+            document.querySelectorAll('.karat-card').forEach(card => {
+                card.classList.remove('bg-white/10', 'border-gold-500', 'ring-2', 'ring-gold-500');
+                card.classList.add('bg-white/5', 'border-white/10');
+                
+                // Reset text colors inside inactive cards
+                const title = card.querySelector('h3');
+                if(title) {
+                   title.classList.remove('text-gold-400');
+                   title.classList.add('text-white');
+                }
+            });
+
+            const activeCard = document.querySelector(`.karat-card[data-karat="${karat}"]`);
+            activeCard.classList.remove('bg-white/5', 'border-white/10');
+            activeCard.classList.add('bg-white/10', 'border-gold-500', 'ring-2', 'ring-gold-500');
+            
+            const activeTitle = activeCard.querySelector('h3');
+            activeTitle.classList.remove('text-white');
+            activeTitle.classList.add('text-gold-400');
+
+            // Update Info Text
+            const infoBox = document.getElementById('karat-details');
+            const data = karatInfo[karat];
+            
+            // Fade out, swap text, fade in
+            infoBox.style.opacity = '0';
+            setTimeout(() => {
+                infoBox.innerHTML = `<h4 class="text-xl font-bold text-gold-300 mb-2">${data.title}</h4><p class="text-gray-300">${data.text}</p>`;
+                infoBox.style.opacity = '1';
+            }, 200);
+        }
+
+        // Calculator Logic
+        function calculateGoldPrice() {
+            const weight = parseFloat(document.getElementById('weightInput').value) || 0;
+            const karat = parseInt(document.getElementById('karatInput').value) || 24;
+            const basePrice = parseFloat(document.getElementById('basePriceInput').value) || 0;
+
+            // Purity Ratios
+            const purityMap = {
+                24: 0.999,
+                22: 0.916,
+                21: 0.875,
+                18: 0.750,
+                14: 0.583
+            };
+
+            const purity = purityMap[karat];
+            
+            // Formula: Weight * Purity * BasePrice
+            const total = weight * purity * basePrice;
+
+            // Update UI
+            document.getElementById('totalValue').textContent = '$' + total.toFixed(2);
+            document.getElementById('purityDisplay').textContent = (purity * 100).toFixed(1) + '%';
+        }
+
+        // Smooth Scroll Navigation
+        function scrollToSection(id) {
+            const element = document.getElementById(id);
+            if (element) {
+                const offset = 80; // height of sticky header
+                const bodyRect = document.body.getBoundingClientRect().top;
+                const elementRect = element.getBoundingClientRect().top;
+                const elementPosition = elementRect - bodyRect;
+                const offsetPosition = elementPosition - offset;
+
+                window.scrollTo({
+                    top: offsetPosition,
+                    behavior: 'smooth'
+                });
+
+                // Update Active State
+                document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active', 'text-gold-600', 'border-b-2', 'border-gold-600'));
+                // Note: Simple implementation, doesn't update on scroll automatically
+            }
+        }
+
+        // --- Initialization ---
+        document.addEventListener('DOMContentLoaded', () => {
+            initCharts();
+            
+            // Calculator Listeners
+            const calcInputs = ['weightInput', 'karatInput', 'basePriceInput'];
+            calcInputs.forEach(id => {
+                document.getElementById(id).addEventListener('input', calculateGoldPrice);
+            });
+            
+            // Initial Calculation
+            calculateGoldPrice();
+        });
+
+    </script>
+</body>
+</html>
